@@ -66,7 +66,8 @@
 
 - 本仓库 Release 的 APK 使用新密钥签名，证书主题：`CN=VirtuMic Queue, OU=Unofficial fork, O=VirtuMic Queue`。
 - 证书 SHA-256 指纹：`23BAA9331F3D0E3126959EE9C29A78A1EA9901C86BBB0412466AF52DBFBCC104`。
-- 它**不是**上游官方签名；手机上有旧版（上游签名或此前 debug 签名）的，需要先卸载旧版再安装。
+- 发布的 APK 由 `assembleRelease` 构建，`application-debuggable` 已关闭。
+- 它**不是**上游官方签名；手机上是上游官方签名或其它 debug 签名的，需要先卸载旧版再安装。已安装本仓库旧版 Release（`VirtuMic-0.3.0-queue-signed.apk`，同一把密钥）的，可以直接覆盖安装。
 - 可用 `apksigner verify --print-certs <apk>` 核对上面的指纹。
 
 ## 构建（Gradle）
@@ -78,8 +79,10 @@
 3. 执行：
 
    ```bash
-   gradle :virtumic-app:assembleDebug
+   gradle :virtumic-app:assembleRelease
    ```
+
+   `assembleRelease` 默认 `debuggable=false`；本仓库发布的 APK 是由这个未签名产物使用上面的发布密钥签名得到的。不要签名分发 `assembleDebug` 产物。
 
 单元测试（Robolectric 可离线）：
 
